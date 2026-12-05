@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X Gamer Shop - Gaming World</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080914;
+    color: white;
+}
+
+header {
+    background: #101225;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #00f5ff;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #00f5ff;
+}
+
+.cart-link span {
+    display: inline-block;
+    min-width: 22px;
+    padding: 2px 6px;
+    border-radius: 12px;
+    background: #00eaff;
+    color: #080914;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero {
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background:
+    linear-gradient(#08091499, #080914),
+    url("https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600")
+    center/cover;
+}
+
+.hero h1 {
+    font-size: 55px;
+    color: #00f5ff;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #00eaff;
+    color: #080914;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #fff;
+    transform: scale(1.05);
+}
+
+section {
+    padding: 55px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #00f5ff;
+}
+
+.search {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto 15px;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #00eaff;
+    background: #15182b;
+    color: white;
+    font-size: 16px;
+}
+
+.platform-filter {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto 35px;
+    padding: 12px;
+    border: 1px solid #00eaff;
+    border-radius: 8px;
+    background: #15182b;
+    color: white;
+    font-size: 16px;
+}
+
+.game-platform {
+    color: #00f5ff !important;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.catalog-note {
+    max-width: 700px;
+    margin: -18px auto 30px;
+    color: #b8b8c9;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+#no-results {
+    display: none;
+    grid-column: 1 / -1;
+    color: #b8b8c9;
+    text-align: center;
+    padding: 20px;
+}
+
+.game-card {
+    background: #15182b;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    border: 1px solid #272b43;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: #00eaff;
+    box-shadow: 0 0 20px #00eaff44;
+}
+
+.game-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.game-info {
+    padding: 20px;
+}
+
+.game-info h3 {
+    margin-bottom: 10px;
+}
+
+.game-info p {
+    color: #b8b8c9;
+    margin-bottom: 15px;
+}
+
+.game-price {
+    color: #00f5ff !important;
+    font-weight: bold;
+}
+
+.game-info button {
+    width: 100%;
+}
+
+.about {
+    background: #101225;
+    text-align: center;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+footer {
+    background: #05060d;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+
+#message {
+    text-align: center;
+    margin-top: 20px;
+    color: #00f5ff;
+}
+
+.cart-section {
+    background: #101225;
+}
+
+.cart-list {
+    max-width: 700px;
+    margin: 0 auto 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #15182b;
+    border: 1px solid #272b43;
+    border-radius: 8px;
+}
+
+.cart-item button {
+    padding: 8px 12px;
+}
+
+.cart-summary {
+    max-width: 700px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+#cart-total {
+    color: #00f5ff;
+    font-weight: bold;
+}
+
+#cart-message {
+    max-width: 700px;
+    margin: 18px auto 0;
+    color: #00f5ff;
+}
+
+.payment-section {
+    background: #080914;
+    text-align: center;
+}
+
+.payment-options {
+    max-width: 700px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.payment-option {
+    padding: 20px;
+    background: #15182b;
+    border: 1px solid #272b43;
+    border-radius: 10px;
+}
+
+.payment-option h3 {
+    margin-bottom: 10px;
+    color: #00f5ff;
+}
+
+.payment-option p {
+    min-height: 42px;
+    margin-bottom: 15px;
+    color: #b8b8c9;
+}
+
+#payment-message {
+    margin-top: 20px;
+    color: #00f5ff;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 8px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">👾 X Gamer Shop</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="#cart" class="cart-link">Cart (<span id="cart-count" aria-live="polite">0</span>)</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>Welcome To The Gamming World 🌏</h1>
+    <p>Enter the world of unlimited gaming entertainment!</p>
+    <a href="#games" class="btn">EXPLORE GAMES</a>
+</div>
+
+<section id="games">
+    <h2 class="section-title">🔥 POPULAR GAMES</h2>
+
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="Search PC or mobile games..."
+        aria-label="Search games"
+    >
+    <select class="platform-filter" id="platform-filter" aria-label="Filter by platform">
+        <option value="all">All platforms</option>
+        <option value="pc">PC</option>
+        <option value="mobile">Mobile</option>
+    </select>
+    <p class="catalog-note">Browse popular PC and mobile games. Prices shown are sample prices only and may differ by store and region.</p>
+
+    <div class="games">
+
+        <div class="game-card" data-name="gta grand theft auto">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Video game scene">
+            <div class="game-info">
+                <h3>🚗 GTA V</h3>
+                <p>Explore an open-world action adventure.</p>
+                <p class="game-price">$29.99</p>
+                <button class="btn" onclick="addToCart('GTA V', 29.99)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="game-card" data-name="racing">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600">
+            <div class="game-info">
+                <h3>🏎️ Racing Game</h3>
+                <p>Experience exciting racing challenges.</p>
+                <p class="game-price">$2.99</p>
+                <button class="btn" onclick="addToCart('Racing Game', 2.99)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="game-card" data-name="football">
+            <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600">
+            <div class="game-info">
+                <h3>⚽ Football Game</h3>
+                <p>Enjoy the ultimate football experience.</p>
+                <p class="game-price">$9.99</p>
+                <button class="btn" onclick="addToCart('Football Game', 9.99)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="game-card" data-name="adventure">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600">
+            <div class="game-info">
+                <h3>🎯 Adventure Game</h3>
+                <p>Explore new worlds and complete missions.</p>
+                <p class="game-price">$1.99</p>
+                <button class="btn" onclick="addToCart('Adventure Game', 1.99)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="game-card" data-name="puzzle">
+            <img src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=600">
+            <div class="game-info">
+                <h3>🧩 Puzzle Game</h3>
+                <p>Challenge your brain with puzzles.</p>
+                <p class="game-price">$4.99</p>
+                <button class="btn" onclick="addToCart('Puzzle Game', 4.99)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="game-card" data-name="minecraft pc mobile android ios building sandbox" data-platform="both">
+            <img src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=600" alt="Colorful game blocks">
+            <div class="game-info">
+                <h3>⛏️ Minecraft</h3>
+                <p class="game-platform">PC &amp; Mobile</p>
+                <p>Build, explore, and create in a block-based world.</p>
+                <p class="game-price">$19.99</p>
+                <button class="btn" onclick="addToCart('Minecraft', 19.99)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="game-card" data-name="forza horizon 5 racing pc xbox cars" data-platform="pc">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600" alt="Sports car">
+            <div class="game-info">
+                <h3>🏎️ Forza Horizon 5</h3>
+                <p class="game-platform">PC</p>
+                <p>Race through a vibrant open-world driving adventure.</p>
+                <p class="game-price">$59.99</p>
+                <button class="btn" onclick="addToCart('Forza Horizon 5', 59.99)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="game-card" data-name="cyberpunk 2077 pc rpg action sci fi" data-platform="pc">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Neon gaming scene">
+            <div class="game-info">
+                <h3>🌆 Cyberpunk 2077</h3>
+                <p class="game-platform">PC</p>
+                <p>Take on missions in a futuristic open-world RPG.</p>
+                <p class="game-price">$49.99</p>
+                <button class="btn" onclick="addToCart('Cyberpunk 2077', 49.99)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="game-card" data-name="elden ring pc fantasy rpg action" data-platform="pc">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Fantasy gaming scene">
+            <div class="game-info">
+                <h3>🗡️ Elden Ring</h3>
+                <p class="game-platform">PC</p>
+                <p>Explore a vast fantasy world filled with challenging battles.</p>
+                <p class="game-price">$59.99</p>
+                <button class="btn" onclick="addToCart('Elden Ring', 59.99)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="game-card" data-name="pubg mobile battlegrounds android ios shooter" data-platform="mobile">
+            <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600" alt="Mobile game scene">
+            <div class="game-info">
+                <h3>🎯 PUBG Mobile</h3>
+                <p class="game-platform">Mobile</p>
+                <p>Battle for survival in fast-paced multiplayer matches.</p>
+                <p class="game-price">$4.99</p>
+                <button class="btn" onclick="addToCart('PUBG Mobile', 4.99)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="game-card" data-name="call of duty mobile cod android ios shooter" data-platform="mobile">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Action gaming scene">
+            <div class="game-info">
+                <h3>📱 Call of Duty: Mobile</h3>
+                <p class="game-platform">Mobile</p>
+                <p>Play action-packed multiplayer matches on your phone.</p>
+                <p class="game-price">$4.99</p>
+                <button class="btn" onclick="addToCart('Call of Duty: Mobile', 4.99)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="game-card" data-name="free fire garena android ios mobile battle royale" data-platform="mobile">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Mobile gaming scene">
+            <div class="game-info">
+                <h3>🔥 Garena Free Fire</h3>
+                <p class="game-platform">Mobile</p>
+                <p>Jump into quick, competitive survival battles.</p>
+                <p class="game-price">$2.99</p>
+                <button class="btn" onclick="addToCart('Garena Free Fire', 2.99)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="game-card" data-name="roblox mobile pc android ios creative" data-platform="both">
+            <img src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=600" alt="Creative game world">
+            <div class="game-info">
+                <h3>🧱 Roblox</h3>
+                <p class="game-platform">PC &amp; Mobile</p>
+                <p>Discover and play a wide variety of community-made games.</p>
+                <p class="game-price">$4.99</p>
+                <button class="btn" onclick="addToCart('Roblox', 4.99)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="game-card" data-name="genshin impact mobile pc android ios rpg adventure" data-platform="both">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Fantasy game scene">
+            <div class="game-info">
+                <h3>✨ Genshin Impact</h3>
+                <p class="game-platform">PC &amp; Mobile</p>
+                <p>Explore a fantasy world and discover its characters and quests.</p>
+                <p class="game-price">$4.99</p>
+                <button class="btn" onclick="addToCart('Genshin Impact', 4.99)">Add to Cart</button>
+            </div>
+        </div>
+
+        <p id="no-results" aria-live="polite">No games found. Try another title or browse the available games.</p>
+    </div>
+
+    <p id="message"></p>
+</section>
+
+<section class="cart-section" id="cart">
+    <h2 class="section-title">🛒 YOUR CART</h2>
+    <div id="cart-list" class="cart-list" aria-live="polite"></div>
+    <div class="cart-summary">
+        <p>Total: <span id="cart-total">$0.00</span></p>
+        <button class="btn" onclick="checkout()">Checkout</button>
+    </div>
+    <p id="cart-message" role="status"></p>
+</section>
+
+<section class="payment-section" id="payment-options" hidden>
+    <h2 class="section-title">💳 PAYMENT OPTIONS</h2>
+    <p class="catalog-note">Choose a payment method. Payments are not processed until a payment provider is connected.</p>
+    <div class="payment-options">
+        <div class="payment-option">
+            <h3>UPI</h3>
+            <p>Pay using a UPI app.</p>
+            <button class="btn" onclick="selectPayment('UPI')">Select UPI</button>
+        </div>
+        <div class="payment-option">
+            <h3>Credit / Debit Card</h3>
+            <p>Pay with a bank card.</p>
+            <button class="btn" onclick="selectPayment('Card')">Select Card</button>
+        </div>
+        <div class="payment-option">
+            <h3>Google Play</h3>
+            <p>Use Google Play billing where available.</p>
+            <button class="btn" onclick="selectPayment('Google Play')">Select Google Play</button>
+        </div>
+    </div>
+    <p id="payment-message" role="status" aria-live="polite"></p>
+    <button class="btn" onclick="document.getElementById('cart').scrollIntoView({ behavior: 'smooth' })">Back to Cart</button>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">ABOUT X GAMER SHOP</h2>
+    <p>
+        X Gamer Shop is a gaming website designed for gaming lovers.
+        Discover different games, enjoy exciting challenges,
+        and explore the world of online entertainment.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 X Gamer Shop | All Rights Reserved</p>
+    <p>Designed with ❤️ for Gamers</p>
+</footer>
+
+<script>
+const cart = [];
+
+function playGame(name, price) {
+    const message = price === "Free"
+        ? name + " is free! Add your game link to start playing."
+        : name + " costs " + price + ". Add a checkout link to enable purchases.";
+    document.getElementById("message").innerText = message;
+}
+
+function addToCart(name, price) {
+    const existingItem = cart.find(item => item.name === name);
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ name, price, quantity: 1 });
+    }
+    document.getElementById("cart-message").innerText = name + " added to your cart.";
+    renderCart();
+}
+
+function removeFromCart(name) {
+    const itemIndex = cart.findIndex(item => item.name === name);
+    if (itemIndex !== -1) {
+        cart.splice(itemIndex, 1);
+    }
+    document.getElementById("cart-message").innerText = "Item removed from your cart.";
+    renderCart();
+}
+
+function renderCart() {
+    const cartList = document.getElementById("cart-list");
+    const count = cart.reduce((total, item) => total + item.quantity, 0);
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+    document.getElementById("cart-count").innerText = count;
+    document.getElementById("cart-total").innerText = "$" + total.toFixed(2);
+    cartList.replaceChildren();
+
+    if (cart.length === 0) {
+        cartList.innerText = "Your cart is empty.";
+        return;
+    }
+
+    cart.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const description = document.createElement("span");
+        description.innerText = item.name + " × " + item.quantity + " — $" + (item.price * item.quantity).toFixed(2);
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "btn";
+        removeButton.innerText = "Remove";
+        removeButton.setAttribute("aria-label", "Remove " + item.name + " from cart");
+        removeButton.addEventListener("click", () => removeFromCart(item.name));
+
+        row.append(description, removeButton);
+        cartList.appendChild(row);
+    });
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        document.getElementById("cart-message").innerText = "Your cart is empty.";
+        return;
+    }
+
+    document.getElementById("cart-message").innerText = "Choose a payment method below.";
+    document.getElementById("payment-message").innerText = "";
+    const paymentSection = document.getElementById("payment-options");
+    paymentSection.hidden = false;
+    paymentSection.scrollIntoView({ behavior: "smooth" });
+}
+
+function selectPayment(method) {
+    document.getElementById("payment-message").innerText =
+        method + " payments are not connected yet. Connect a payment provider to complete your purchase.";
+}
+
+const searchInput = document.getElementById("search");
+const platformFilter = document.getElementById("platform-filter");
+
+function filterGames() {
+    const value = searchInput.value.trim().toLowerCase();
+    const platform = platformFilter.value;
+    const cards = document.querySelectorAll(".game-card");
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const searchableText = (card.dataset.name + " " + card.textContent).toLowerCase();
+        const matchesSearch = searchableText.includes(value);
+        const matchesPlatform = platform === "all"
+            || card.dataset.platform === platform
+            || card.dataset.platform === "both";
+        const isVisible = matchesSearch && matchesPlatform;
+        card.style.display = isVisible ? "block" : "none";
+        if (isVisible) visibleCount++;
+    });
+
+    document.getElementById("no-results").style.display = visibleCount === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", filterGames);
+platformFilter.addEventListener("change", filterGames);
+</script>
+
+</body>
+</html>
